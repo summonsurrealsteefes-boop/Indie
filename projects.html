@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092328">
+  <title>Projects | Development Process</title>
+  <style>
+    .project-art-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: .75rem;
+    }
+    .project-art-gallery button {
+      width: 7rem;
+      aspect-ratio: 1.5;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(156,176,128,.5);
+      background: var(--deep);
+      cursor: zoom-in;
+    }
+    .project-art-gallery button:focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+    }
+    .project-art-gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="site-header-inner">
+    <div class="site-brand"><label class="site-mark" style="position: relative;"><img id="project-mark" alt="" hidden><span>S</span><img id="sith-process-01" src="assets/Sprite-0001 - Copy.jpg" alt="Sith Probe character process image 1" style="position: absolute; right: -2.25rem; top: 50%; width: 2rem; height: 2rem; object-fit: cover; transform: translateY(-50%);"></label><span>Development Process</span></div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="projects.html" aria-current="page">Projects</a><a href="characters.html">Characters</a><a href="environments.html">Environments</a><a href="about.html">About</a>
+    </nav>
+  </div></header>
+  <main class="page-main">
+    <span class="eyebrow">Selected work / 01—02</span>
+    <h1>Developed game fields</h1>
+    <p class="lead">As an Indie developer, I have been exploring game concepts through two different engines, those engines used to make games were the most innovating and versatile leaving lots of space to explore and implement desired concepts.Further down below are a few raw depictions of the projects I have been working on with attached details of each, all the projectes were simultaniously worked upon fullfilling the missing gaps and implementing more suitable blueprint solutions.</p>
+    <div class="content-list">
+      <article class="content-item" id="sith-prototype-edition">
+        <h2>Sith Prototype Edition</h2>
+        <p class="content-meta">Unreal Engine 5 · 3D character &amp; environment · Aug 2026</p>
+        <label class="image-slot image-slot-main">
+          <span class="image-slot-prompt">Choose Sith project artwork</span>
+          <img id="Sith" src="assets/Screenshot 2026-12-13 033429.png" alt="Sith Prototype Edition project artwork">
+        </label>
+        <div class="project-art-gallery" id="sith-project-art-gallery" role="group" aria-label="Selected Sith project images"></div>
+        <p><strong>Character study:</strong> Sith Prototype Edition, sith character render for the Unreal Engine project, dated 19 August 2026,Character's (Sith) clothing and skeletal mesh produced through Blender engine.</p>
+        <p><strong>Project note:</strong> Second project in the archive, a 3D Unreal Engine Sith Prototype Edition project started developing through Blender's character with ideas made from one constructed pattern of coat, considering that cloths covered the most of the human body the mesh itself preserved as a contour. When facing a 3D characters made through some of the digital units the base of such innovation comes from analogue sketchbooks characters (if interested click here to see more trilling ideas of made design) or even through some book <em>ecranisation</em> such as intertwined concepts of star wars series and original scope of outer world characters and diverse models of lightsabres (the most interesting part), afterwards mechanics of character and environment were adjusted through blueprint schemes, more about the project could be seen through menu tab "About".</p>
+      </article>
+      <article class="content-item" id="Grimoire">
+        <h2>Grimoire</h2>
+        <p class="content-meta">Godot · 2D pixel-art project</p>
+        <div class="image-slot image-slot-main">
+          <img id="grimoire-process-01" src="assets/Screenshot 2026-12-14 025132.png" alt="Grimoire project process image 1">
+        </div>
+        <p><strong>Project note:</strong> A Godot pixel-art project. Although many pixel projects nowadays come baked ready to be implemented through engines, my keen interest of Godot is found mostly through creative branch of making characters and environmental sprites, making me stick to the old methods and usage of provided tools which is my biggest spark for game development. Most of the artwork and design came through Aseprite as a core of sculpting ideas later on implemented into the Godot mechanics, the most interesting part of making artworks come from unplanned approaches such as abstract lines connecting a structure of a character, animations sprites later follow the patterns and concept gets developed quickly, specifically the experienced gained through a year of development in game engines didn't reached their full potential, therefore leaving and Godot's project without specific storyline to follow, the idea of character (Paladin) was mostly developed as such due to the toolsets provided in Godot, most of the features were encompassed as such to showcase the possibility of what Paladin could do actually as developed sprite sheet(animations, spells etc.).</p>
+      </article>
+    </div>
+  </main>
+  <footer class="page-footer"><div class="page-footer-inner"><span>Development Process</span><a href="index.html">Return to main page</a></div></footer>
+  <script src="image-preview.js"></script>
+  <script>
+    const sithArtInput = document.querySelector('input[data-preview-target="sith-project-art"]');
+    const sithArtGallery = document.getElementById('sith-project-art-gallery');
+    const galleryStoragePrefix = 'sith-project-art-gallery-';
+    let galleryObjectUrls = [];
+    let galleryWasChanged = false;
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092328">
+  <meta name="description" content="Individual character development studies by Development Process.">
+  <title>Characters | Development Process</title>
+  <style>
+    :root { color-scheme: dark; --ink:#092328; --deep:#172f32; --paper:#e7e8d6; --muted:#a7b3a1; --line:rgba(231,232,214,.18); --accent:#9cb080; --serif:Georgia,'Times New Roman',serif; --sans:'Trebuchet MS','Segoe UI',sans-serif; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--sans); }
+    a { color:inherit; }
+    .site-header { border-bottom:1px solid var(--line); background:rgba(9,35,40,.96); }
+    .site-header-inner { max-width:1180px; margin:auto; min-height:76px; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .site-brand { display:flex; align-items:center; gap:14px; text-decoration:none; font-family:var(--serif); }
+    .site-mark { width:42px; height:42px; display:grid; place-items:center; border:1px solid var(--paper); font-weight:bold; }
+    .site-nav { display:flex; gap:24px; }
+    .site-nav a { text-decoration:none; color:var(--muted); }
+    .site-nav a[aria-current="page"] { color:var(--paper); }
+    .page-main { max-width:1180px; margin:auto; padding:40px 24px 80px; }
+    .page-chain { color:var(--muted); margin-bottom:48px; font-size:.85rem; }
+    .page-chain a { text-decoration:none; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.22em; color:var(--muted); font-size:.72rem; }
+    h1 { margin:.18em 0 .12em; max-width:760px; font:clamp(3.2rem,8vw,7.5rem)/.88 var(--serif); }
+    .lead { max-width:620px; color:var(--muted); font-size:1.1rem; line-height:1.7; }
+    .character-jump { display:flex; gap:10px; margin:32px 0 64px; }
+    .character-jump a { border:1px solid var(--line); border-radius:999px; padding:9px 14px; text-decoration:none; }
+    .character { --character-accent:#c58b68; --character-tint:rgba(197,139,104,.12); position:relative; margin-top:70px; padding:48px; border:1px solid var(--line); background:linear-gradient(135deg,var(--character-tint),transparent 55%); overflow:hidden; }
+    .character.grimoire { --character-accent:#91ad78; --character-tint:rgba(145,173,120,.14); }
+    .character-head { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end; margin-bottom:32px; }
+    .character-index { font:3.5rem/1 var(--serif); color:var(--character-accent); }
+    .content-meta { color:var(--character-accent); text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; }
+    .character h2 { margin:.12em 0; font:clamp(3rem,7vw,6.5rem)/.9 var(--serif); }
+    .character-summary { max-width:570px; color:var(--muted); line-height:1.65; }
+    .character-feature { position:relative; height:min(68vw,620px); min-height:380px; margin-bottom:18px; background:#0d1d20; }
+    .character-feature img { width:100%; height:100%; object-fit:contain; }
+    .character-feature::after { content:""; position:absolute; inset:0; border:1px solid var(--line); pointer-events:none; }
+    .character-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .character-grid figure { margin:0; }
+    .character-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:#0d1d20; }
+    .character-grid figcaption { margin-top:7px; color:var(--muted); font-size:.72rem; }
+    .project-link { display:inline-block; margin-top:28px; color:var(--character-accent); text-decoration:none; border-bottom:1px solid currentColor; }
+    .page-footer { border-top:1px solid var(--line); }
+    .page-footer-inner { max-width:1180px; margin:auto; padding:28px 24px; display:flex; justify-content:space-between; }
+    @media (max-width:800px) {
+      .site-header-inner { align-items:flex-start; }
+      .site-nav { gap:12px; font-size:.85rem; flex-wrap:wrap; justify-content:flex-end; }
+      .character { padding:24px 18px; }
+      .character-head { grid-template-columns:1fr; }
+      .character-grid { grid-template-columns:repeat(2,1fr); }
+      .character-feature { min-height:280px; }
+      h1 { font-size:3.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header"><div class="site-header-inner">
+      <div class="site-brand"><span class="site-mark">S</span><span>Development Process</span></div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="projects.html">Projects</a><a href="characters.html" aria-current="page">Characters</a><a href="environments.html">Environments</a><a href="about.html">About</a>
+    </nav>
+  </div></header>
+  <main class="page-main">
+    <nav class="page-chain" aria-label="Breadcrumb"><a href="index.html">Index</a> / <a href="projects.html">Projects</a> / <span>Characters</span></nav>
+    <span class="eyebrow">Development Nodes</span>
+    <h1>Character Studies</h1>
+    <p class="lead">Two individual development records. Each character has its own visual direction, process, and presentation.</p>
+    <nav class="character-jump" aria-label="Character sections"><a href="#sith">Sith Edition</a><a href="#grimoire">Grimoire</a></nav>
+
+    <article class="character sith" id="sith" aria-labelledby="sith-character-title">
+      <div class="character-head">
+        <div><div class="content-meta">Unreal Engine · Sith Probe · 19 Aug 2026</div><h2 id="sith-character-title">Sith Edition</h2></div>
+        <div class="character-index">01</div>
+      </div>
+      <p class="character-summary">Character render for Sith Prototype Edition. A development record tracing the design from modelling and material studies through in-engine presentation and lightsaber tests.</p>
+      <div class="character-feature"><img src="assets/UnrealSith.png" alt="Sith Probe character final render"></div>
+      <div class="character-grid">
+        <figure><img src="assets/Screenshot 2026-03-26 230624.png" alt="Sith process 02"><figcaption>02 · Engine study</figcaption></figure>
+        <figure><img src="assets/Blender1.png" alt="Sith process 03"><figcaption>03 · Blender study</figcaption></figure>
+        <figure><img src="assets/BlenderSithBeforeUnrealender (2).png" alt="Sith process 04"><figcaption>04 · Pre-render</figcaption></figure>
+        <figure><img src="assets/InGame4.png" alt="Sith process 05"><figcaption>05 · In game</figcaption></figure>
+        <figure><img src="assets/InGame3.png" alt="Sith process 06"><figcaption>06 · In game</figcaption></figure>
+        <figure><img src="assets/InGame1.png" alt="Sith process 07"><figcaption>07 · In game</figcaption></figure>
+        <figure><img src="assets/Lightsa€ber.png" alt="Sith process 08"><figcaption>08 · Lightsaber</figcaption></figure>
+        <figure><img src="assets/LightsaberOnTest.png" alt="Sith process 09"><figcaption>09 · Effect test</figcaption></figure>
+        <figure><img src="assets/Screenshot 2026-12-11 001412.png" alt="Sith process 10"><figcaption>10 · Test render</figcaption></figure>
+        <figure><img src="assets/Screenshot 2026-12-11 001422.png" alt="Sith process 11"><figcaption>11 · Test render</figcaption></figure>
+        <figure><img src="assets/LightsaberMesh2.png" alt="Sith process 12"><figcaption>12 · Lightsaber mesh</figcaption></figure>
+      </div>
+      <a class="project-link" href="projects.html#sith-prototype-edition">View highlighted project →</a>
+    </article>
+
+    <article class="character grimoire" id="grimoire" aria-labelledby="grimoire-character-title">
+      <div class="character-head">
+        <div><div class="content-meta">Godot · Grimoire · 19 Aug 2026</div><h2 id="grimoire-character-title">Grimoire</h2></div>
+        <div class="character-index">02</div>
+      </div>
+      <p class="character-summary">Grimoire studies and alternate silhouettes for the Godot character direction. The sequence explores form, map language, environment integration, and supporting creatures.</p>
+      <div class="character-feature"><img src="assets/ArchDruid.png (4).png" alt="Grimoire character artwork"></div>
+      <div class="character-grid">
+        <figure><img src="assets/ArchDruid.png.png" alt="Grimoire process 02"><figcaption>02 · Character study</figcaption></figure>
+        <figure><img src="assets/Screenshot 2026-12-11 015416.png" alt="Grimoire process 03"><figcaption>03 · Process capture</figcaption></figure>
+        <figure><img src="assets/Godot.png" alt="Grimoire process 04"><figcaption>04 · Godot</figcaption></figure>
+        <figure><img src="assets/Map (2).png" alt="Grimoire process 05"><figcaption>05 · Map study</figcaption></figure>
+        <figure><img src="assets/Map.png" alt="Grimoire process 06"><figcaption>06 · Environment map</figcaption></figure>
+        <figure><img src="assets/slime.png" alt="Grimoire process 07"><figcaption>07 · Supporting creature</figcaption></figure>
+      </div>
+      <a class="project-link" href="projects.html#grimoire">View highlighted project →</a>
+    </article>
+  </main>
+  <footer class="page-footer"><div class="page-footer-inner"><span>Development Process</span><a href="index.html">Return to main page</a></div></footer>
+</body>
+</html>

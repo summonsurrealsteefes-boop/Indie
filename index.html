@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092328">
+  <meta https-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="An archive of development processes, characters and game projects made through October 2025.">
+  <title>Game Projects</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #092328;
+      --deep: #172f32;
+      --charcoal: #273338;
+      --pine: #2B5748;
+      --leaf: #618764;
+      --sage: #9CB080;
+      --paper: #e7e8d6;
+      --muted: #a7b3a1;
+      --line: rgba(231, 232, 214, .18);
+      --rust: #d29a72;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Trebuchet MS', 'Segoe UI', sans-serif;
+      font-family: var(--sans);
+      background: var(--ink);
+      color: var(--paper);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow, .meta, .nav, .project-index, .footer-label { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow { color: var(--sage); display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ''; width: 22px; height: 1px; background: currentColor; }
+
+    .hero { min-height: 760px; min-height: min(860px, 100svh); position: relative; overflow: hidden; display: flex; flex-direction: column; isolation: isolate; background: var(--deep); }
+    .hero-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+    .hero::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(9,35,40,.91) 0%, rgba(9,35,40,.58) 43%, rgba(9,35,40,.04) 100%), linear-gradient(0deg, var(--ink) 0%, transparent 28%, rgba(9,35,40,.12) 100%); }
+    .topbar { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(231,232,214,.2); }
+    .wordmark { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 1.12rem; }
+    .mark { width: 28px; height: 28px; border: 1px solid var(--sage); display: grid; place-items: center; color: var(--sage); font-family: var(--sans); font-size: .73rem; }
+      .mark { position: relative; overflow: hidden; cursor: pointer; }
+      .mark:focus-within { outline: 2px solid var(--sage); outline-offset: 3px; }
+      .mark input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
+      .mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .nav { display: flex; gap: clamp(20px, 4vw, 52px); color: rgba(231,232,214,.82); }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover, .nav a:focus-visible { color: var(--sage); }
+    .edition { color: var(--sage); }
+    .hero-content { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 78px 0 120px; max-width: 780px; animation: arrive .8s both; }
+    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(4rem, 9.2vw, 8.5rem); letter-spacing: 0; line-height: .87; margin: 30px 0 26px; max-width: 780px; }
+    .hero h1 em { color: var(--sage); font-weight: 400; }
+    .hero-copy { max-width: 450px; color: #d1d8c6; font-size: 1.02rem; line-height: 1.75; margin: 0; }
+    .hero-bottom { display: flex; align-items: end; justify-content: space-between; padding-bottom: 34px; color: rgba(231,232,214,.76); font-size: .76rem; }
+    .hero-bottom p { margin: 0; }
+    .scroll-cue { display: flex; gap: 12px; align-items: center; text-transform: uppercase; letter-spacing: .12em; font-size: .66rem; }
+    .scroll-cue::after { content: ''; width: 52px; height: 1px; background: var(--sage); }
+
+    .section { padding: 112px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 44px; }
+    .section-heading h2 { font: 400 clamp(2.7rem, 5vw, 4.7rem)/.98 var(--serif); letter-spacing: 0; margin: 17px 0 0; }
+    .section-heading p { max-width: 320px; color: var(--muted); line-height: 1.7; margin: 0 0 4px; font-size: .9rem; }
+    .archive { background: var(--ink); }
+    .filters { display: flex; gap: 8px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+    .filter { border: 0; border-bottom: 2px solid transparent; padding: 13px 15px 14px; margin-bottom: -1px; color: var(--muted); background: transparent; text-transform: uppercase; letter-spacing: .1em; font-size: .67rem; font-weight: 700; cursor: pointer; }
+    .filter[aria-pressed="true"] { color: var(--paper); border-bottom-color: var(--sage); }
+    .filter:focus-visible, a:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+    .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 28px; }
+    .project[hidden] { display: none; }
+    .project-art { position: relative; width: 100%; aspect-ratio: 1.58; overflow: hidden; background: var(--charcoal); }
+    .project-art canvas { width: 100%; height: 100%; display: block; }
+    .art-label { position: absolute; bottom: 14px; left: 15px; color: rgba(231,232,214,.85); background: rgba(9,35,40,.7); padding: 7px 10px; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; }
+    .project-info { display: grid; grid-template-columns: 1fr auto; gap: 10px 20px; padding-top: 20px; }
+    .project-title { font: 400 clamp(1.7rem, 3vw, 2.45rem)/1.1 var(--serif); margin: 0; }
+    .project-index { color: var(--sage); padding-top: 7px; }
+    .project-meta { color: var(--muted); font-size: .74rem; margin: 4px 0 0; }
+    .project-story { grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 10px; padding-top: 16px; color: #c0caba; font-size: .88rem; line-height: 1.75; max-width: 530px; }
+    .project-story strong { color: var(--sage); font-weight: 500; }
+    .project-tags { grid-column: 1 / -1; display: flex; gap: 9px; flex-wrap: wrap; margin-top: 2px; }
+    .project-tags span { border: 1px solid rgba(156,176,128,.34); color: var(--sage); padding: 6px 9px; font-size: .61rem; letter-spacing: .08em; text-transform: uppercase; }
+  .characters { background: #172f32; }
+  .character-feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr); gap: 8%; align-items: center; }
+    .character-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .image-slot { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1.2; border: 1px dashed rgba(156,176,128,.5); background: rgba(9,35,40,.42); color: var(--muted); cursor: pointer; }
+    .image-slot:focus-within { outline: 2px solid var(--sage); outline-offset: 3px; }
+    .image-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .image-slot img:not([hidden]) + .image-slot-prompt { display: none; }
+    .image-slot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .image-slot-prompt { padding: 10px; text-align: center; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+    .image-slot-frame { position: relative; width: 100%; min-width: 0; }
+    .image-fullscreen-button { position: absolute; z-index: 4; top: 10px; right: 10px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(231,232,214,.65); border-radius: .25rem; background: rgba(9,35,40,.9); color: var(--paper); cursor: zoom-in; font-size: 1.35rem; }
+    .image-fullscreen-button[hidden] { display: none; }
+    .image-fullscreen-button:hover, .image-fullscreen-button:focus-visible { border-color: var(--sage); color: var(--sage); }
+    .image-fullscreen-button:focus-visible, .image-fullscreen-close:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+    .image-fullscreen-dialog { width: 100vw; max-width: none; height: 100vh; max-height: none; padding: 3rem; border: 0; background: rgba(3,12,14,.96); color: #fff; }
+    .image-fullscreen-dialog::backdrop { background: rgba(0,0,0,.88); }
+    .image-fullscreen-dialog img { width: 100%; height: 100%; object-fit: contain; }
+    .image-fullscreen-close { position: fixed; top: 1rem; right: 1.25rem; padding: .5rem .8rem; border: 1px solid currentColor; border-radius: .25rem; background: #092328; color: #fff; cursor: pointer; }
+    .character-main-slot { grid-column: 1 / -1; aspect-ratio: 1.65; }
+    .image-storage-status { position: fixed; z-index: 20; right: 16px; bottom: 16px; max-width: min(420px, calc(100vw - 32px)); margin: 0; padding: 12px 16px; border: 1px solid var(--sage); background: var(--ink); color: var(--paper); font-size: .8rem; line-height: 1.5; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+    .image-storage-status[data-state="error"] { border-color: var(--rust); }
+  .character-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .character-render { aspect-ratio: 1.12; position: relative; overflow: hidden; border: 1px solid var(--line); background: #10191a; display: grid; place-items: center; text-align: center; }
+  .character-pending { color: var(--muted); font-size: .73rem; letter-spacing: .08em; text-transform: uppercase; }
+  .image-slot { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1.2; border: 1px dashed rgba(156,176,128,.5); background: rgba(9,35,40,.42); color: var(--muted); cursor: pointer; }
+  .image-slot:focus-within { outline: 2px solid var(--sage); outline-offset: 3px; }
+  .image-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .image-slot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .image-slot-prompt { padding: 10px; text-align: center; font-size: .65rem; letter-spacing: .08em; text-transform: uppercase; }
+  .render-caption { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; display: flex; justify-content: space-between; gap: 12px; color: var(--paper); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }
+  .character-copy h3 { font: 400 clamp(2.2rem, 4vw, 3.8rem)/1.05 var(--serif); margin: 18px 0 12px; }
+  .character-copy p { max-width: 470px; color: #c0caba; line-height: 1.8; font-size: .9rem; }
+  .text-link { display: inline-flex; gap: 10px; align-items: center; margin-top: 18px; color: var(--sage); font-size: .7rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+  .text-link::after { content: '→'; font-size: 1rem; }
+  .environments { background: #e4e6d3; color: var(--ink); }
+  .environments .eyebrow { color: var(--pine); }
+  .environments .section-heading p { color: #526357; }
+  .environment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .environment-card { border-top: 1px solid rgba(9,35,40,.24); padding-top: 15px; }
+  .environment-art { aspect-ratio: 1.65; overflow: hidden; background: var(--charcoal); }
+  .environment-art canvas { display: block; width: 100%; height: 100%; }
+  .environment-meta { display: flex; justify-content: space-between; gap: 15px; margin-top: 17px; color: #526357; font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .environment-card h3 { margin: 10px 0 0; font: 400 clamp(1.7rem, 3vw, 2.45rem)/1.1 var(--serif); }
+  .environment-card p { color: #526357; font-size: .86rem; line-height: 1.65; max-width: 430px; }
+  .environment-card .text-link { color: var(--pine); }
+
+    .interlude { background: var(--pine); padding: 65px 0; }
+    .interlude-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .interlude blockquote { font: 400 clamp(1.7rem, 3.8vw, 3.1rem)/1.2 var(--serif); margin: 0; max-width: 780px; }
+    .interlude cite { display: block; margin-top: 18px; color: #cbd6bd; font: normal .68rem var(--sans); letter-spacing: .13em; text-transform: uppercase; }
+    .orbit { width: 96px; height: 96px; flex: 0 0 96px; border: 1px solid rgba(231,232,214,.45); border-radius: 100%; display: grid; place-items: center; color: var(--sage); position: relative; }
+    .orbit::before { content: ''; position: absolute; inset: 11px; border: 1px dashed rgba(231,232,214,.3); border-radius: 80%; }
+    .orbit img { width: 80%; height: 80%; object-fit: cover; border-radius: 80%; }
+
+    .about { background: #e4e6d3; color: var(--ink); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(280px, 1.15fr); gap: 12%; align-items: start; }
+    .about .eyebrow { color: var(--pine); }
+    .about h2 { font: 400 clamp(2.8rem, 5vw, 5rem)/.98 var(--serif); margin: 18px 0 0; }
+    .about-copy { padding-top: 12px; }
+    .about-copy p { font: 400 1rem/1.85 var(--sans); color: #3d5147; margin: 0 0 20px; }
+    .about-note { border-top: 1px solid rgba(9,35,40,.2); padding-top: 18px; margin-top: 30px; display: flex; justify-content: space-between; gap: 18px; color: #526357; font-size: .69rem; text-transform: uppercase; letter-spacing: .1em; }
+
+    .footer { background: #061b1f; padding: 56px 0 28px; }
+    .footer-main { display: grid; grid-template-columns: 1fr auto auto; gap: 60px; padding-bottom: 60px; }
+    .footer-title { font: 400 2.1rem var(--serif); margin: 0 0 10px; }
+    .footer-copy { max-width: 330px; font-size: .82rem; line-height: 1.65; color: var(--muted); margin: 0; }
+    .footer-label { display: block; color: var(--sage); margin-bottom: 16px; }
+    .footer-group a, .footer-group p { display: block; color: #d3dacd; font-size: .82rem; line-height: 1.9; margin: 0; }
+    .footer-bottom { border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; color: #84948a; font-size: .67rem; letter-spacing: .04em; }
+    .reveal { animation: rise .7s both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 600px); }
+      .hero { min-height: 760px; min-height: 94svh; }
+      .hero::after { background: linear-gradient(90deg, rgba(9,35,40,.83), rgba(9,35,40,.25)), linear-gradient(0deg, var(--ink), transparent 50%); }
+      .topbar { height: auto; min-height: 72px; flex-wrap: wrap; padding-block: 13px; }
+      .wordmark { font-size: .98rem; }
+      .nav { width: 100%; justify-content: space-between; gap: 10px; font-size: .59rem; }
+      .edition { display: none; }
+      .hero-content { padding: 100px 0 125px; }
+      .hero h1 { font-size: clamp(4rem, 16vw, 6.5rem); }
+      .hero-copy { font-size: .95rem; }
+      .section { padding: 78px 0; }
+      .section-heading { display: block; margin-bottom: 32px; }
+      .section-heading p { margin-top: 18px; }
+      .project-list { grid-template-columns: 1fr; gap: 42px; }
+      .project-art { aspect-ratio: 1.35; }
+      .character-feature { grid-template-columns: 1fr; gap: 30px; }
+      .character-render { aspect-ratio: 1.2; }
+      .environment-grid { grid-template-columns: 1fr; }
+      .interlude-inner { align-items: start; }
+      .orbit { width: 68px; height: 68px; flex-basis: 68px; font-size: 1.35rem; }
+      .orbit::before { inset: 8px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-copy { max-width: 570px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 36px 22px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { gap: 12px; font-size: .54rem; }
+      .mark { width: 25px; height: 25px; }
+      .wordmark { gap: 8px; font-size: .91rem; }
+      .hero-bottom { align-items: start; flex-direction: column; gap: 18px; }
+      .interlude blockquote { font-size: 1.55rem; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" id="top" aria-labelledby="site-title">
+      <canvas class="hero-art" data-art="hero" aria-hidden="true"></canvas>
+      <header class="topbar wrap">
+        <div class="wordmark"><label class="mark"><img id="mark-image" alt="" hidden><span>S</span><img id="sith-process-01" src="assets/Sprite-0001 - Copy.jpg" alt="Sith Probe character process image 1"><span class="image-slot-prompt">Image socket 01</span></label></div><span>Development Process</span></div>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="projects.html">Projects</a>
+          <a href="characters.html">Characters</a>
+          <a href="environments.html">Environments</a>
+          <a href="about.html">About</a>
+        </nav>
+      </header>
+      <div class="hero-content wrap">
+        <span class="eyebrow">Independent games·</span>
+        <h1 id="site-title">Indie -<br>development of <em>video games.</em></h1>
+        <p class="hero-copy">An archive of small worlds, projects developed from October 2025 till December 2026.</p>
+      </div>
+      <div class="hero-bottom wrap"><br>Used Engines:<em>Unreal Engine / Godot /</em><a class="scroll-cue" href="#archive">Explore the archive</a></div>
+    </section>
+
+    <section class="section archive" id="archive" aria-labelledby="archive-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Selected work / 01—02</span><h2 id="archive-title">Developed game fields</h2></div>
+          <p>As an Indie developer, I have been exploring game concepts through two different engines, those engines used to make games were the most innovating and versatile leaving lots of space to explore and implement desired concepts.Further down below are a few raw depictions of the projects I have been working on with attached details of each, all the projectes were simultaniously worked upon fullfilling the missing gaps and implementing more suitable blueprint solutions. </p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects by engine">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All projects <span>(02)</span></button>
+          <button class="filter" type="button" data-filter="unreal" aria-pressed="false">Unreal 3D</button>
+          <button class="filter" type="button" data-filter="godot" aria-pressed="false">Godot 2D</button>
+        </div>
+        <div class="project-list" id="project-list">
+          <article class="project" id="sith-prototype-edition" data-engine="unreal">
+            <div class="project-art">
+              <a href="assets/MapWebbb.png" target="_blank" rel="noopener" aria-label="Open the Sith project image in full screen">
+                <img id="sith-process-01" src="assets/MapWebbb.png" alt="Playable Sith prototype concept in 3D" style="width: 100%; height: 100%; display: block; object-fit: contain; background: #273338;">
+              </a>
+              <span class="art-label">Playable concept / 3D</span>
+            </div>
+            <div class="project-info">
+              <div><h3 class="project-title">Sith Prototype Edition</h3><p class="project-meta">Unreal Engine 5 &nbsp;·&nbsp; 3D character & environment &nbsp;·&nbsp; Aug 2026</p></div>
+              <span class="project-index">01 / 02</span>
+              <p class="project-story"><strong>Character study:</strong> Sith Prototype Edition, sith character render for the Unreal Engine project, dated 19 August 2026,Character's (Sith) clothing and skeletal mesh produced through Blender engine.</p>
+              <p class="project-story"><strong>Project note:</strong> Second project in the archive, a 3D Unreal Engine Sith Prototype Edition project started developing through Blender's character with ideas made from one constructed pattern of coat, considering that cloths covered the most of the human body the mesh itself preserved as a contour. When facing a 3D characters made through some of the digital units the base of such innovation comes from analogue sketchbooks characters (if interested click here to see more trilling ideas of made design) or even through some book <italic>ecranisation</italic> such as intertwined concepts of star wars series and original scope of outer world characters and diverse models of lightsabres (the most interesting part), afterwards mechanics of character and environment were adjusted through blueprint schemes, more about the project could be seen through menu tab "About".</p>
+               <div class="project"><span><a href="https://drive.google.com/drive/folders/1b9Ns-p6FU6_0wi86mFp9sp9d9wXQy8e_?usp=sharing"aria-current="page" style="color: #68813f; width: 100%; height: 100%; display: block;" highlight ><br><em><u>Download</em></br></u></a></span>
+              <div class="project-tags"><span>Unreal 3D</span><span>Character</span><span>Environment</span></div>
+            </div>
+          </article>
+          <article class="project" id="grimoire" data-engine="godot">
+            <div class="project-art">
+              <a href="assets/Grimoire.png" target="_blank" rel="noopener" aria-label="Open the Grimoire project image in full screen">
+                <img id="grimoire-process-01" src="assets/Grimoire.png" alt="Playable Grimoire prototype concept in 2D" style="width: 100%; height: 100%; display: block; object-fit: contain; background: #273338;">
+              </a>
+              <span class="art-label">2D pixel art</span>
+            </div>
+            <div class="project-info">
+              <div><h3 class="project-title">Grimoire</h3><p class="project-meta">Godot &nbsp;·&nbsp; 2D pixel-art project</p></div>
+              <span class="project-index">02 / 02</span>
+              <p class="project-story"><strong>Project note:</strong> A Godot pixel-art project. Although many pixel projects nowadays come baked ready to be implemented through engines, my keen interest of Godot is found mostly through creative branch of making characters and environmental sprites, making me stick to the old methods and usage of provided tools which is my biggest spark for game development. Most of the artwork and design came through Aseprite as a core of sculpting ideas later on implemented into the Godot mechanics, the most interesting part of making artworks come from unplanned approaches such as abstract lines connecting a structure of a character, animations sprites later follow the patterns and concept gets developed quickly, specifically the experienced gained through a year of development in game engines didn't reached their full potential, therefore leaving and Godot's project without specific storyline to follow, the idea of character (Paladin) was mostly developed as such due to the toolsets provided in Godot, most of the features were encompassed as such to showcase the possibility of what Paladin could do actually as developed sprite sheet(animations, spells etc.).</p>
+              <div class="project"><span><a href="https://drive.google.com/drive/folders/1mGnpEsxFvznan6g0GE4_GHJKsoJaw27u?usp=drive_link" aria-current="page" style="color: #68813f; width: 100%; height: 100%; display: block;" highlight ><br><em><u>Download</em></br></u></a></span>
+              <div class="project-tags"><span>Godot 2D</span><span>Pixel art</span><span>Character</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+          <section class="section environments" id="environments" aria-labelledby="environments-title">
+            <div class="wrap">
+              <div class="section-heading">
+                <div><span class="eyebrow">Selection of Map/ 01—02</span><h2 id="environments-title">Enviroment Concepts</h2></div>
+              </div>
+              <div class="environment-grid">
+                <article class="environment-card">
+                  <a href="projects.html#sith-prototype-edition" aria-label="View the Sith Probe project">
+                    <div class="environment-art"><img id="grimoire-process-01" src="assets/BirdViewOfDystopian (2).png" alt="Playable Grimoire prototype concept in 2D" style="width: 100%; height: 100%; display: block; object-fit: contain; background: #273338;"></div>
+                    <div class="environment-meta"><span>Unreal Engine / 3D</span><span>01</span></div>
+                    <h3>Sith Prototype Edition</h3>
+                    <p>Adjustments of 3D characters and environment in Unreal Engine.</p>
+                    <span class="text-link">View project</span>
+                  </a>
+                </article>
+                <article class="environment-card">
+                  <a href="#grimoire" aria-label="View the Grimoire project">
+                    <div class="environment-art"><img id="sith-process-01" src="assets/Screenshot 2026-12-13 182311.png" alt="Playable Sith prototype concept in 3D" style="width: 100%; height: 100%;"></canvas></div>
+                    <div class="environment-meta"><span>Godot / 2D pixel art</span><span>02</span></div>
+                    <h3>Grimoire</h3>
+                    <p>A compact pixel-art world made in Godot.</p>
+                    <span class="text-link">View project</span>
+                  </a>
+                </article>
+              </div>
+            </div>
+          </section>
+          <section class="interlude" id="lore" aria-label="A note on worldbuilding">
+      <div class="wrap interlude-inner">
+        <div><blockquote>Art place</blockquote><cite>From the period of creative iteration of art journal / 12.10.20 - 12.10.25</cite></div>
+        <div class="orbit" aria-label="Lily flower">
+          <img src="assets/Sprite-2.png" alt="Lily flower">
+        </div>
+      </div>
+    </section>
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div><span class="eyebrow">Behind the projects</span><h2 id="about-title">A little about the creator.</h2></div>
+        <div class="about-copy">
+          <p>I’m an independent game creator drawn to interests of creative fields, I follow my ambition through spefic patterns and concisely aimed goals. The development of games is either between Unreal’s engine or Godot’s.</p>
+          <p>The project archive gathers experiments from October 2025. A Sith Prototype Edition's character study dated around beginning of 2026 extends the record with a later 3D reference.</p>
+          <div class="about-note"><span>Practice / 3D & 2D games</span><span>
+        </div>
+    </section>
+  </main>
+  </aside>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+      <p>EXPERIMENTAL ARCHIVE OF GAME DEVELOPMENT</p>
+        <div class="footer-brand"><h2 class="footer-title">Archive</h2><p class="footer-copy">A walkthrough of development, details of game projects and process</p></div>
+        <div class="footer-group"><span class="footer-label">Archive details</span><p>Projects: from October 2025</p><p>Study:From March 2026</p><p>Tools: Unreal Engine · Godot · Aseprite · Blender</p></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Archive · <a href="policy.html">Privacy, terms &amp; TLS/SSL</a></span>
+        <a href="#top">Back to the beginning ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const palette = { ink: '#092328', deep: '#17383a', charcoal: '#273338', pine: '#2B5748', leaf: '#618764', sage: '#9CB080', paper: '#e7e8d6', rust: '#d29a72' };
+      const canvases = [...document.querySelectorAll('canvas[data-art]')];
+
+      function polygon(ctx, points, fill) {
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.moveTo(points[0][0], points[0][1]);
+        points.slice(1).forEach(([x, y]) => ctx.lineTo(x, y));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawHero(ctx, w, h) {
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#142f37'); sky.addColorStop(.55, '#42665b'); sky.addColorStop(1, '#a0ad7e');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(227,223,174,.85)'; ctx.beginPath(); ctx.arc(w * .77, h * .22, h * .07, 0, Math.PI * 2); ctx.fill();
+        for (let i = 0; i < 10; i++) {
+          const x = (i / 9) * w - 80;
+          polygon(ctx, [[x, h * .62], [x + w * .12, h * (.29 + (i % 3) * .045)], [x + w * .29, h * .62]], i % 2 ? '#435f56' : '#354f4c');
+        }
+        polygon(ctx, [[0,h*.67],[w*.17,h*.48],[w*.35,h*.68],[w*.55,h*.43],[w*.77,h*.68],[w,h*.49],[w,h],[0,h]], '#496b57');
+        polygon(ctx, [[0,h*.77],[w*.25,h*.58],[w*.44,h*.8],[w*.7,h*.55],[w,h*.76],[w,h],[0,h]], '#2b5748');
+        polygon(ctx, [[0,h*.88],[w*.24,h*.7],[w*.48,h*.91],[w*.71,h*.68],[w,h*.84],[w,h],[0,h]], '#173b39');
+        ctx.fillStyle = 'rgba(214,221,185,.3)';
+        for (let i = 0; i < 5; i++) { ctx.fillRect(0, h * (.63 + i * .045), w, h * .009); }
+        const stationX = w * .73, stationY = h * .59;
+        ctx.fillStyle = '#172c2d'; ctx.fillRect(stationX, stationY, w * .13, h * .14);
+        polygon(ctx, [[stationX-w*.02,stationY],[stationX+w*.065,stationY-h*.075],[stationX+w*.15,stationY]], '#263c38');
+        ctx.fillStyle = palette.rust; ctx.fillRect(stationX+w*.035, stationY+h*.045, w*.014, h*.027);
+        ctx.fillStyle = '#102827';
+        for (let i = 0; i < 45; i++) {
+          const x = (i * 97 % 997) / 997 * w;
+          const y = h * (.68 + (i * 37 % 29) / 100);
+          const size = w * (.009 + (i * 13 % 15) / 1800);
+          ctx.fillRect(x, y, size, h * (.07 + size / 2));
+          polygon(ctx, [[x-size*1.6,y+h*.025],[x+size*.5,y-size*1.8],[x+size*2.6,y+h*.025]], i%3 ? '#102d2c' : '#214338');
+        }
+      }
+
+      function drawRidge(ctx, w, h) {
+        const sky = ctx.createLinearGradient(0,0,0,h); sky.addColorStop(0,'#2d4d50'); sky.addColorStop(1,'#9b9f76');
+        ctx.fillStyle = sky; ctx.fillRect(0,0,w,h);
+        ctx.fillStyle = '#d7cf9f'; ctx.beginPath(); ctx.arc(w*.76,h*.25,h*.085,0,Math.PI*2); ctx.fill();
+        polygon(ctx, [[0,h*.67],[w*.22,h*.2],[w*.44,h*.66],[w*.7,h*.3],[w,h*.68],[w,h],[0,h]], '#526d62');
+        polygon(ctx, [[0,h*.79],[w*.28,h*.53],[w*.52,h*.78],[w*.81,h*.49],[w,h*.73],[w,h],[0,h]], '#2e5548');
+        polygon(ctx, [[0,h*.91],[w*.25,h*.67],[w*.58,h*.87],[w*.83,h*.64],[w,h*.82],[w,h],[0,h]], '#193c38');
+        ctx.fillStyle = 'rgba(226,224,184,.38)';
+        for(let i=0;i<4;i++){ctx.fillRect(0,h*(.65+i*.055),w,h*.012);}
+        const x=w*.48,y=h*.58;
+        polygon(ctx, [[x,y],[x+w*.1,y-h*.09],[x+w*.2,y],[x+w*.2,y+h*.18],[x,y+h*.18]], '#263a37');
+        ctx.fillStyle='#192e2d'; ctx.fillRect(x+w*.04,y+h*.04,w*.025,h*.14);
+        ctx.fillStyle=palette.rust; ctx.fillRect(x+w*.135,y+h*.055,w*.024,h*.05);
+        ctx.strokeStyle='#d2c79e';ctx.lineWidth=Math.max(2,w*.004);ctx.beginPath();ctx.moveTo(x+w*.1,y-h*.09);ctx.lineTo(x+w*.1,y-h*.19);ctx.stroke();
+        ctx.fillStyle='#d2c79e';ctx.beginPath();ctx.arc(x+w*.1,y-h*.2,w*.012,0,Math.PI*2);ctx.fill();
+        for(let i=0;i<20;i++){const tx=(i*71%997)/997*w;const ty=h*(.68+(i*19%20)/100);ctx.fillStyle=i%2?'#102c2b':'#21493c';ctx.fillRect(tx,ty,w*.018,h*.14);polygon(ctx,[[tx-w*.02,ty+h*.05],[tx+w*.009,ty-h*.08],[tx+w*.04,ty+h*.05]],ctx.fillStyle);}
+      }
+
+      function drawPixel(ctx, w, h) {
+        const cols=160, rows=100; ctx.save(); ctx.imageSmoothingEnabled=false; ctx.scale(w/cols,h/rows);
+        ctx.fillStyle='#182f3a';ctx.fillRect(0,0,cols,rows);
+        for(let i=0;i<50;i++){const x=(i*43)%cols,y=(i*29)%40;ctx.fillStyle=i%3?'#a6b887':'#dfc99a';ctx.fillRect(x,y,1,1);}
+        ctx.fillStyle='#d5cc9a';ctx.fillRect(121,13,16,16);ctx.fillStyle='#182f3a';ctx.fillRect(126,10,14,14);
+        polygon(ctx, [[0,48],[20,28],[38,48],[58,20],[81,49],[103,30],[128,51],[145,35],[160,50],[160,100],[0,100]], '#385653');
+        polygon(ctx, [[0,61],[26,45],[48,64],[76,43],[102,66],[130,47],[160,66],[160,100],[0,100]], '#285044');
+        ctx.fillStyle='#193c3c';ctx.fillRect(0,70,160,30);
+        for(let i=0;i<12;i++){let x=i*15+(i%2)*5;ctx.fillStyle=i%2?'#183a34':'#21463b';ctx.fillRect(x,53-(i%3)*6,8,35);ctx.fillRect(x-4,56-(i%3)*6,16,5);ctx.fillRect(x-2,49-(i%3)*6,12,6);}
+        ctx.fillStyle='#9cb080';ctx.fillRect(0,78,160,2);ctx.fillRect(0,89,160,1);
+        for(let i=0;i<28;i++){ctx.fillStyle=i%2?'#618764':'#9cb080';ctx.fillRect((i*37)%160,72+(i*11)%25,1+(i%2),1);}
+        const x=75,y=66;
+        ctx.fillStyle='#172c31';ctx.fillRect(x+2,y,7,8);ctx.fillRect(x,y+3,11,5);ctx.fillRect(x+3,y+8,2,5);ctx.fillRect(x+7,y+8,2,5);
+        ctx.fillStyle='#d29a72';ctx.fillRect(x+4,y+2,2,2);ctx.fillStyle='#e7e8d6';ctx.fillRect(x+11,y+2,3,7);ctx.fillStyle='#d9bb72';ctx.fillRect(x+12,y+4,1,2);
+        ctx.fillStyle='#d29a72';ctx.fillRect(38,80,2,2);ctx.fillRect(123,73,2,2);
+        ctx.restore();
+      }
+
+      function paint(canvas) {
+        const rect=canvas.getBoundingClientRect(); if(!rect.width||!rect.height)return;
+        const type=canvas.dataset.art, pixel=type==='pixel';
+        const ratio=Math.min(window.devicePixelRatio||1,2);
+        canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
+        const ctx=canvas.getContext('2d');
+        if(pixel){ctx.imageSmoothingEnabled=false;drawPixel(ctx,canvas.width,canvas.height);}
+        else {ctx.scale(ratio,ratio);(type==='hero'?drawHero:drawRidge)(ctx,rect.width,rect.height);}
+      }
+      const resizeObserver=new ResizeObserver(entries=>entries.forEach(entry=>paint(entry.target)));
+      canvases.forEach(canvas=>resizeObserver.observe(canvas));
+
+
+      const filters=[...document.querySelectorAll('.filter')];
+      const projects=[...document.querySelectorAll('.project')];
+      filters.forEach(button=>button.addEventListener('click',()=>{
+        const choice=button.dataset.filter;
+        filters.forEach(filter=>filter.setAttribute('aria-pressed',String(filter===button)));
+        projects.forEach(project=>{project.hidden=choice!=='all'&&project.dataset.engine!==choice;});
+      }));
+
+    })();
+  </script>
+  <script src="image-preview.js"></script>
+</body>
+</html>
