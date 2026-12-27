@@ -145,6 +145,12 @@
     .about-copy p { font: 400 1rem/1.85 var(--sans); color: #3d5147; margin: 0 0 20px; }
     .about-note { border-top: 1px solid rgba(9,35,40,.2); padding-top: 18px; margin-top: 30px; display: flex; justify-content: space-between; gap: 18px; color: #526357; font-size: .69rem; text-transform: uppercase; letter-spacing: .1em; }
 
+    .image-archive { background: var(--ink); }
+    .image-archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px 16px; }
+    .image-archive-item { min-width: 0; margin: 0; border-top: 1px solid var(--line); padding-top: 12px; }
+    .image-archive-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--charcoal); }
+    .image-archive-item figcaption { margin-top: 9px; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+
     .footer { background: #061b1f; padding: 56px 0 28px; }
     .footer-main { display: grid; grid-template-columns: 1fr auto auto; gap: 60px; padding-bottom: 60px; }
     .footer-title { font: 400 2.1rem var(--serif); margin: 0 0 10px; }
@@ -304,6 +310,47 @@
           <p>The project archive gathers experiments from October 2025. A Sith Prototype Edition's character study dated around beginning of 2026 extends the record with a later 3D reference.</p>
           <div class="about-note"><span>Practice / 3D & 2D games</span><span>
         </div>
+    </section>
+    <section class="section image-archive" id="image-archive" aria-labelledby="image-archive-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Portfolio / image archive</span><h2 id="image-archive-title">All project images</h2></div>
+          <p>Character artwork, environment studies, and project images from across the portfolio.</p>
+        </div>
+        <div class="image-archive-grid">
+          <figure class="image-archive-item"><img src="assets/Gemini_Generated_Image_gytdkegytdkegytd.jpeg" alt="Creator portfolio artwork"><figcaption>Creator portfolio artwork</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/UnrealSith.png" alt="Sith Probe character final render"><figcaption>Sith Probe character final render</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-03-26 230624.png" alt="Sith character engine study"><figcaption>Sith process 02 · Engine study</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Blender1.png" alt="Sith character Blender study"><figcaption>Sith process 03 · Blender study</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/BlenderSithBeforeUnrealender (2).png" alt="Sith character pre-render"><figcaption>Sith process 04 · Pre-render</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/InGame4.png" alt="Sith character in game, image 5"><figcaption>Sith process 05 · In game</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/InGame3.png" alt="Sith character in game, image 6"><figcaption>Sith process 06 · In game</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/InGame1.png" alt="Sith character in game, image 7"><figcaption>Sith process 07 · In game</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Lightsa€ber.png" alt="Sith lightsaber design"><figcaption>Sith process 08 · Lightsaber</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/LightsaberOnTest.png" alt="Sith lightsaber effect test"><figcaption>Sith process 09 · Effect test</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-11 001412.png" alt="Sith character test render, image 10"><figcaption>Sith process 10 · Test render</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-11 001422.png" alt="Sith character test render, image 11"><figcaption>Sith process 11 · Test render</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/LightsaberMesh2.png" alt="Sith lightsaber mesh"><figcaption>Sith process 12 · Lightsaber mesh</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/ArchDruid.png (4).png" alt="Grimoire character artwork"><figcaption>Grimoire character artwork</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/ArchDruid.png.png" alt="Grimoire character study"><figcaption>Grimoire process 02 · Character study</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-11 015416.png" alt="Grimoire process capture"><figcaption>Grimoire process 03 · Process capture</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Godot.png" alt="Grimoire Godot project"><figcaption>Grimoire process 04 · Godot</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Map (2).png" alt="Grimoire map study"><figcaption>Grimoire process 05 · Map study</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Map.png" alt="Grimoire environment map"><figcaption>Grimoire process 06 · Environment map</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/slime.png" alt="Grimoire supporting creature"><figcaption>Grimoire process 07 · Supporting creature</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/UnrealDystopia.png" alt="Sith Prototype Edition environment artwork"><figcaption>Sith Prototype Edition environment artwork</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/BirdViewOfDystopian.png" alt="Initial Sith Unreal environment scene"><figcaption>Sith environment · Initial Unreal scene</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 034822.png" alt="Sith environment details"><figcaption>Sith environment · Environment details</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 035441.png" alt="Sith environment lighting and materials"><figcaption>Sith environment · Lighting and materials</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 040314.png" alt="Final Sith dystopian environment"><figcaption>Sith environment · Final environment</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 040513.png" alt="Additional Sith dystopian environment view"><figcaption>Sith environment · Additional final view</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 025058.png" alt="Grimoire world overview in 2D pixel art"><figcaption>Grimoire environment · World concept</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 040922.png" alt="Grimoire dystopian environment view"><figcaption>Grimoire environment · Dystopian view</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 041001.png" alt="Detailed Grimoire environment view"><figcaption>Grimoire environment · Additional details</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-13 033429.png" alt="Sith Prototype Edition project artwork"><figcaption>Sith Prototype Edition project artwork</figcaption></figure>
+          <figure class="image-archive-item"><img src="assets/Screenshot 2026-12-14 025132.png" alt="Grimoire project process image"><figcaption>Grimoire project process image</figcaption></figure>
+        </div>
+      </div>
     </section>
   </main>
   </aside>
