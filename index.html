@@ -133,10 +133,6 @@
     .interlude-inner { display: flex; align-items: center; justify-content: space-between; gap: 26px; }
     .interlude blockquote { font: 400 clamp(1.7rem, 3.8vw, 3.1rem)/1.2 var(--serif); margin: 0; max-width: 780px; }
     .interlude cite { display: block; margin-top: 18px; color: #cbd6bd; font: normal .68rem var(--sans); letter-spacing: .13em; text-transform: uppercase; }
-    .orbit { width: 96px; height: 96px; flex: 0 0 96px; border: 1px solid rgba(231,232,214,.45); border-radius: 100%; display: grid; place-items: center; color: var(--sage); position: relative; }
-    .orbit::before { content: ''; position: absolute; inset: 11px; border: 1px dashed rgba(231,232,214,.3); border-radius: 80%; }
-    .orbit img { width: 80%; height: 80%; object-fit: cover; border-radius: 80%; }
-
     .about { background: #e4e6d3; color: var(--ink); }
     .about-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(280px, 1.15fr); gap: 12%; align-items: start; }
     .about .eyebrow { color: var(--pine); }
@@ -182,8 +178,6 @@
       .character-render { aspect-ratio: 1.2; }
       .environment-grid { grid-template-columns: 1fr; }
       .interlude-inner { align-items: start; }
-      .orbit { width: 68px; height: 68px; flex-basis: 68px; font-size: 1.35rem; }
-      .orbit::before { inset: 8px; }
       .about-grid { grid-template-columns: 1fr; gap: 30px; }
       .about-copy { max-width: 570px; }
       .footer-main { grid-template-columns: 1fr 1fr; gap: 36px 22px; }
@@ -297,9 +291,6 @@
           <section class="interlude" id="lore" aria-label="A note on worldbuilding">
       <div class="wrap interlude-inner">
         <div><blockquote><a href="https://www.instagram.com/alleviatecandace?dmpr=MXNtYTg0NzBkZ3VuYg==">Art place</a></blockquote><cite>From the period of creative iteration of art journal / 12.10.20 - 12.10.25</cite></div>
-        <div class="orbit" aria-label="Lily flower">
-          <img src="assets/Sprite-2.png" alt="Lily flower">
-        </div>
       </div>
     </section>
           <section class="section image-archive" id="image-archive" aria-labelledby="image-archive-title">
