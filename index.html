@@ -146,12 +146,6 @@
     .about-copy p { font: 400 1rem/1.85 var(--sans); color: #3d5147; margin: 0 0 20px; }
     .about-note { border-top: 1px solid rgba(9,35,40,.2); padding-top: 18px; margin-top: 30px; display: flex; justify-content: space-between; gap: 18px; color: #526357; font-size: .69rem; text-transform: uppercase; letter-spacing: .1em; }
 
-    .image-archive { background: var(--ink); }
-    .image-archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px 16px; }
-    .image-archive-item { min-width: 0; margin: 0; border-top: 1px solid var(--line); padding-top: 12px; }
-    .image-archive-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--charcoal); }
-    .image-archive-item figcaption { margin-top: 9px; color: var(--muted); font-size: .72rem; line-height: 1.5; }
-
     .footer { background: #061b1f; padding: 56px 0 28px; }
     .footer-main { display: grid; grid-template-columns: 1fr auto auto; gap: 60px; padding-bottom: 60px; }
     .footer-title { font: 400 2.1rem var(--serif); margin: 0 0 10px; }
@@ -305,15 +299,6 @@
         </div>
       </div>
     </section>
-          <section class="section image-archive" id="image-archive" aria-labelledby="image-archive-title">
-            <div class="wrap">
-              <div class="section-heading">
-                <div><span class="eyebrow">Complete collection</span><h2 id="image-archive-title">Image Archive</h2></div>
-                <p>Every image currently stored in the repository, gathered into one browsable gallery.</p>
-              </div>
-              <div class="image-archive-grid" id="complete-image-grid"></div>
-            </div>
-          </section>
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div><span class="eyebrow">Behind the projects</span><h2 id="about-title">A little about the creator.</h2></div>
@@ -328,7 +313,6 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer-main">
-      <p>EXPERIMENTAL ARCHIVE OF GAME DEVELOPMENT</p>
         <div class="footer-brand"><h2 class="footer-title">Archive</h2><p class="footer-copy">A walkthrough of development, details of game projects and process</p></div>
         <div class="footer-group"><span class="footer-label">Archive details</span><p>Projects: from October 2025</p><p>Study:From March 2026</p><p>Tools: Unreal Engine · Godot · Aseprite · Blender</p></div>
       </div>
@@ -428,106 +412,6 @@
       }
       const resizeObserver=new ResizeObserver(entries=>entries.forEach(entry=>paint(entry.target)));
       canvases.forEach(canvas=>resizeObserver.observe(canvas));
-
-      const completeImages = [
-        'ArchDruid.png (2).png',
-        'ArchDruid.png (3).png',
-        'ArchDruid.png (4).png',
-        'ArchDruid.png (5).png',
-        'ArchDruid.png.png',
-        'BirdViewOfDystopian (2).png',
-        'BirdViewOfDystopian.png',
-        'Blender.png',
-        'Blender1.png',
-        'BlenderMaul.png',
-        'BlenderSithBeforeUnrealender (2).png',
-        'BlenderSithBeforeUnrealender.png',
-        'Blueprint.png',
-        'Fire.png',
-        'Gemini_Generated_Image_gytdkegytdkegytd.jpeg',
-        'Gemini_Generated_Image_j7w1uxj7w1uxj7w1.jpeg',
-        'Godot.png',
-        'Grimoire.png',
-        'InGame.png',
-        'InGame1.png',
-        'InGame3.png',
-        'InGame4.png',
-        'LightsaberMesh.png',
-        'LightsaberMesh2.png',
-        'LightsaberMesh3.png',
-        'LightsaberMesh4.png',
-        'LightsaberOnTest.png',
-        'Lightsa€ber.png',
-        'Map (2).png',
-        'Map.png',
-        'MapWebbb.png',
-        'Screenshot 2026-03-09 194613.png',
-        'Screenshot 2026-03-14 000959.png',
-        'Screenshot 2026-03-14 104121.png',
-        'Screenshot 2026-03-15 231546.png',
-        'Screenshot 2026-03-16 164951.png',
-        'Screenshot 2026-03-20 020816.png',
-        'Screenshot 2026-03-26 230624.png',
-        'Screenshot 2026-03-29 013717.png',
-        'Screenshot 2026-04-10 005029.png',
-        'Screenshot 2026-05-21 144639.png',
-        'Screenshot 2026-07-19 184158.png',
-        'Screenshot 2026-12-06 010858.png',
-        'Screenshot 2026-12-07 001553.png',
-        'Screenshot 2026-12-07 234841.png',
-        'Screenshot 2026-12-11 001412.png',
-        'Screenshot 2026-12-11 001422.png',
-        'Screenshot 2026-12-11 015416.png',
-        'Screenshot 2026-12-12 000805.png',
-        'Screenshot 2026-12-13 013404.png',
-        'Screenshot 2026-12-13 033249.png',
-        'Screenshot 2026-12-13 033429.png',
-        'Screenshot 2026-12-13 033537.png',
-        'Screenshot 2026-12-13 034036.png',
-        'Screenshot 2026-12-13 182311.png',
-        'Screenshot 2026-12-14 025058.png',
-        'Screenshot 2026-12-14 025132.png',
-        'Screenshot 2026-12-14 034822.png',
-        'Screenshot 2026-12-14 034952.png',
-        'Screenshot 2026-12-14 035441.png',
-        'Screenshot 2026-12-14 040314.png',
-        'Screenshot 2026-12-14 040513.png',
-        'Screenshot 2026-12-14 040912.png',
-        'Screenshot 2026-12-14 040922.png',
-        'Screenshot 2026-12-14 040938.png',
-        'Screenshot 2026-12-14 041001.png',
-        'Sprite-0001 - Copy.jpg',
-        'Sprite-0001.jpg',
-        'Sprite-1.png',
-        'Sprite-2.png',
-        'UnrealDystopia.png',
-        'UnrealSith.png',
-        'slime.png'
-      ];
-
-      const completeImageGrid = document.getElementById('complete-image-grid');
-      completeImages.forEach((filename) => {
-        const figure = document.createElement('figure');
-        figure.className = 'image-archive-item';
-
-        const link = document.createElement('a');
-        link.href = `assets/${filename}`;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.setAttribute('aria-label', `Open ${filename} in full size`);
-
-        const image = document.createElement('img');
-        image.src = `assets/${filename}`;
-        image.alt = filename;
-        image.loading = 'lazy';
-
-        const caption = document.createElement('figcaption');
-        caption.textContent = filename;
-
-        link.append(image);
-        figure.append(link, caption);
-        completeImageGrid.append(figure);
-      });
 
       const filters=[...document.querySelectorAll('.filter')];
       const projects=[...document.querySelectorAll('.project')];
