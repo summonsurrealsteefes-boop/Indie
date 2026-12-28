@@ -143,8 +143,11 @@
 
     .image-slot img {
       display: block;
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       height: auto;
+      max-height: calc(100vh - 210px);
+      margin-inline: auto;
       object-fit: contain;
     }
 
