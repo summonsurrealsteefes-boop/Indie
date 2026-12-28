@@ -135,10 +135,8 @@
     .interlude cite { display: block; margin-top: 18px; color: #cbd6bd; font: normal .68rem var(--sans); letter-spacing: .13em; text-transform: uppercase; }
     .orbit { width: 96px; height: 96px; flex: 0 0 96px; border: 1px solid rgba(231,232,214,.45); border-radius: 100%; display: grid; place-items: center; color: var(--sage); position: relative; }
     .orbit::before { content: ''; position: absolute; inset: 11px; border: 1px dashed rgba(231,232,214,.3); border-radius: 80%; pointer-events: none; }
-    .orbit img { width: 80%; height: 80%; object-fit: cover; border-radius: 80%; }
-    .orbit a { position: relative; z-index: 1; display: grid; width: 100%; height: 100%; place-items: center; border-radius: 50%; }
-    .orbit-link-label { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); padding: 5px 8px; border: 1px solid rgba(231,232,214,.65); border-radius: 999px; background: rgba(9,35,40,.9); color: var(--paper); font-size: .55rem; letter-spacing: .04em; white-space: nowrap; }
-    .orbit a:hover .orbit-link-label, .orbit a:focus-visible .orbit-link-label { border-color: var(--sage); color: var(--sage); }
+    .orbit a { position: relative; z-index: 1; display: block; width: 80%; height: 80%; border-radius: 50%; }
+    .orbit img { width: 100%; height: 100%; object-fit: cover; border-radius: 80%; }
 
     .about { background: #e4e6d3; color: var(--ink); }
     .about-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(280px, 1.15fr); gap: 12%; align-items: start; }
@@ -303,7 +301,6 @@
         <div class="orbit" aria-label="Lily flower">
           <a href="https://www.instagram.com/alleviatecandace?dmpr=MXNtYTg0NzBkZ3VuYg==" target="_blank" rel="noopener noreferrer" aria-label="Open Art place on Instagram">
             <img src="assets/Sprite-2.png" alt="Lily flower">
-            <span class="orbit-link-label">Visit art</span>
           </a>
         </div>
       </div>
